@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in - Secure File Sharing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="auth">
+  <h1>Secure File Sharing</h1>
+  <p>Log in to share files and manage who can open them.</p>
+  <div id="msg" class="msg" hidden></div>
+  <form action="login" method="post">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required autocomplete="username">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required autocomplete="current-password">
+    <button type="submit">Log in</button>
+  </form>
+  <p style="margin-top:1rem">New here? <a href="register.html">Create an account</a></p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search), box = document.getElementById('msg');
+  if (q.get('error')) { box.textContent = 'Wrong email or password.'; box.hidden = false; }
+  if (q.get('registered')) { box.textContent = 'Account created. You can log in now.'; box.style.borderColor = '#0e5e63'; box.style.background = '#dcefe9'; box.hidden = false; }
+</script>
+</body>
+</html>

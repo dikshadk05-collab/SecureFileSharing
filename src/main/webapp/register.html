@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account - Secure File Sharing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="auth">
+  <h1>Create account</h1>
+  <p>You need an account to send or receive files.</p>
+  <div id="msg" class="msg" hidden></div>
+  <form action="register" method="post">
+    <label for="name">Full name</label>
+    <input id="name" name="name" required maxlength="100" autocomplete="name">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required autocomplete="email">
+    <label for="password">Password (8+ characters)</label>
+    <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+    <button type="submit">Create account</button>
+  </form>
+  <p style="margin-top:1rem">Already registered? <a href="index.html">Log in</a></p>
+</main>
+<script>
+  const e = new URLSearchParams(location.search).get('error'), box = document.getElementById('msg');
+  if (e) { box.textContent = e; box.hidden = false; }
+</script>
+</body>
+</html>
